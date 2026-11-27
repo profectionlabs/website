@@ -1,3 +1,5 @@
+import type { ScreenshotShape } from "@/components/Screenshot";
+
 /**
  * Single source of truth for the facts that appear across the site.
  *
@@ -50,6 +52,8 @@ export type AppEntry = {
   name: string;
   status: AppStatus;
   platform: string;
+  /** Which device frame the screenshot is shown in. */
+  shape: ScreenshotShape;
   description: string;
   screenshot: string;
   alt: string;
@@ -60,13 +64,13 @@ export const APPS: AppEntry[] = [
     slug: "astro-report-generator",
     name: "Astro Report Generator",
     status: "live",
-    // TODO(paul): confirm. Marked Web because it runs at Intended Path
-    // Astrology rather than on the App Store.
+    // Runs at Intended Path Astrology rather than on the App Store.
     platform: "Web",
+    shape: "desktop",
     description:
       "Written astrological reports generated from a chart. In daily use in a working consulting practice.",
     screenshot: "/screenshots/astro-report-generator.png",
-    alt: "The Astro Report Generator, showing a generated written report",
+    alt: "The Astro Report Generator, showing a chart resolved and read before a report is written",
   },
   {
     slug: "astrocurious",
@@ -74,20 +78,22 @@ export const APPS: AppEntry[] = [
     // TODO(paul): confirm platform for both beta apps before publishing.
     status: "beta",
     platform: "iOS",
+    shape: "phone",
     description:
       "In closed beta testing with a small group of readers. Launching 2027.",
     screenshot: "/screenshots/astrocurious.png",
-    alt: "Astrocurious running on iPhone",
+    alt: "Astrocurious, showing a reading of how two charts relate",
   },
   {
     slug: "kaira",
     name: "Kaira",
     status: "beta",
-    platform: "iOS",
+    platform: "Desktop",
+    shape: "desktop",
     description:
       "In closed beta testing with a small group of readers. Launching 2027.",
     screenshot: "/screenshots/kaira.png",
-    alt: "Kaira running on iPhone",
+    alt: "Kaira, showing an electional search with a chart for the chosen moment",
   },
 ];
 

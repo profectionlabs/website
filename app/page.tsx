@@ -59,12 +59,18 @@ export default function Home() {
           {/* The shipped app leads, at a scale the two in testing do not get.
               Status is the hierarchy here, so the layout carries it. */}
           <Reveal delay={0.1}>
-            <article className="mt-14 grid items-center gap-10 border-t border-smoke-800 pt-14 sm:mt-16 lg:grid-cols-[14rem_minmax(0,1fr)] lg:gap-20">
+            <article className="mt-14 grid items-center gap-10 border-t border-smoke-800 pt-14 sm:mt-16 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,0.75fr)] lg:gap-16">
               <Screenshot
                 src={featured.screenshot}
                 alt={featured.alt}
+                shape={featured.shape}
                 priority
-                className="mx-auto w-full max-w-[13rem] lg:mx-0 lg:max-w-none"
+                sizes="(max-width: 1024px) 90vw, 740px"
+                className={
+                  featured.shape === "phone"
+                    ? "mx-auto w-full max-w-[13rem] lg:mx-0"
+                    : "w-full"
+                }
               />
 
               <div>
@@ -92,13 +98,20 @@ export default function Home() {
           <div className="mt-16 grid gap-12 border-t border-smoke-800 pt-14 sm:grid-cols-2 sm:gap-10 lg:gap-16">
             {beta.map((app, i) => (
               <Reveal key={app.slug} delay={0.1 + i * 0.08}>
-                <article className="flex items-start gap-6 sm:gap-8">
+                {/* Stacked rather than beside the copy, because the two
+                    betas are different shapes: a portrait phone capture and
+                    a landscape desktop one will not share a row cleanly. */}
+                <article>
                   <Screenshot
                     src={app.screenshot}
                     alt={app.alt}
-                    className="w-[7.5rem] shrink-0 sm:w-[8.5rem]"
+                    shape={app.shape}
+                    sizes="(max-width: 640px) 60vw, 340px"
+                    className={
+                      app.shape === "phone" ? "w-[9.5rem]" : "w-full"
+                    }
                   />
-                  <div className="pt-1">
+                  <div className="mt-7">
                     <p className="flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-[0.66rem] uppercase tracking-[0.22em] text-steel">
                       <span>In beta</span>
                       <span>{app.platform}</span>

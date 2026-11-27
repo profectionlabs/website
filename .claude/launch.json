@@ -4,14 +4,58 @@
     {
       "name": "profection-labs",
       "runtimeExecutable": "npx",
-      "runtimeArgs": ["next", "dev", "-p", "3111"],
+      "runtimeArgs": [
+        "next",
+        "dev",
+        "-p",
+        "3111"
+      ],
       "port": 3111
     },
     {
       "name": "profection-labs-export",
       "runtimeExecutable": "python",
-      "runtimeArgs": ["-m", "http.server", "3112", "--directory", "out"],
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "3112",
+        "--directory",
+        "out"
+      ],
       "port": 3112
+    },
+    {
+      "name": "astrocurious",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "C:/Users/pombe/Documents/astrocurious",
+        "run",
+        "dev"
+      ],
+      "port": 3013
+    },
+    {
+      "name": "kaira",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "C:/Users/pombe/kaira",
+        "run",
+        "dev"
+      ],
+      "port": 3014
+    },
+    {
+      "name": "report-generator-admin",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "C:/Users/pombe/Documents/Claude/Astro Report Generator",
+        "run",
+        "admin"
+      ],
+      "port": 4000
     }
   ]
 }
